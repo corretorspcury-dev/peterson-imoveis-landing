@@ -23,6 +23,15 @@ export function Footer() {
             </a>{' '}
             ·{' '}
             <a
+              href={BROKER_CONTACT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#0B2545] hover:text-[#C2410C] underline underline-offset-2"
+            >
+              Instagram {BROKER_CONTACT.instagramHandle}
+            </a>{' '}
+            ·{' '}
+            <a
               href={`mailto:${BROKER_CONTACT.email}`}
               className="font-medium text-[#0B2545] hover:text-[#C2410C] underline underline-offset-2"
             >

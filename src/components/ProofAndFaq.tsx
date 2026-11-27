@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { FAQ_ITEMS, TESTIMONIALS } from '../data/properties';
+import { ArrowUpRight, ChevronDown, Instagram } from 'lucide-react';
+import { BROKER_CONTACT, FAQ_ITEMS, TESTIMONIALS } from '../data/properties';
+import { trackFollowUpContact } from '../utils/googleAds';
 
 export function ProofAndFaq() {
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
@@ -61,6 +62,37 @@ export function ProofAndFaq() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Instagram Authority & Proof Callout */}
+          <div className="mt-8 bg-[#0B2545] text-white border border-slate-800 rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-2xl space-y-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-orange-300">
+                <Instagram className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Bastidores, Entregas e Visitas Reais</span>
+                <span aria-hidden="true">·</span>
+                <span>{BROKER_CONTACT.instagramHandle}</span>
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Acompanhe aprovações reais e tours por apartamentos no Instagram
+              </h3>
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Veja entregas de chaves, visitas a decorados em São Paulo e dicas
+                práticas de aprovação de crédito diretamente no perfil oficial do
+                consultor Peterson.
+              </p>
+            </div>
+
+            <a
+              href={BROKER_CONTACT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackFollowUpContact('instagram')}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 text-sm sm:text-base font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 self-start lg:self-auto"
+            >
+              <span>Visitar {BROKER_CONTACT.instagramHandle}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
 

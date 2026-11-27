@@ -141,42 +141,68 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
     setErrors({});
     setIsSubmitting(true);
 
-    // Send lead automatically in background to Peterson's email via FormSubmit
+    // Send lead automatically in background to Peterson's email
+    const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
+    const leadFields = {
+      Nome: fullName.trim(),
+      WhatsApp: whatsapp,
+      Email: email.trim(),
+      Preferencia_de_Contato: contactPreference,
+      Modalidade: buyingMode,
+      Regiao_Desejada: targetRegion,
+      Tipologia: typology,
+      Faixa_de_Valor: formatBRL(targetPrice),
+      Renda_Familiar_Bruta: formatBRL(monthlyIncome),
+      Saldo_FGTS: formatBRL(effectiveFgts),
+      Reserva_Inicial: formatBRL(initialSavings),
+      Financiamento_Estimado: formatBRL(simulation.estimatedFinancing),
+      Subsidio_Estimado:
+        simulation.estimatedSubsidy > 0
+          ? formatBRL(simulation.estimatedSubsidy)
+          : 'Sob consulta',
+      Parcela_Estimada: `${formatBRL(simulation.estimatedMonthlyInstallment)}/mês`,
+      Observacao: contextNote || 'Simulador padrão',
+      Origem_Google_Ads: attributionNote || 'Acesso direto / orgânico',
+    };
+
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 6000);
-      await fetch(`https://formsubmit.co/ajax/${BROKER_CONTACT.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          _subject: `Novo Lead Simulador: ${fullName} (${whatsapp})`,
-          _replyto: email.trim(),
-          _template: 'table',
-          Nome: fullName.trim(),
-          WhatsApp: whatsapp,
-          Email: email.trim(),
-          Preferencia_de_Contato: contactPreference,
-          Modalidade: buyingMode,
-          Regiao_Desejada: targetRegion,
-          Tipologia: typology,
-          Faixa_de_Valor: formatBRL(targetPrice),
-          Renda_Familiar_Bruta: formatBRL(monthlyIncome),
-          Saldo_FGTS: formatBRL(effectiveFgts),
-          Reserva_Inicial: formatBRL(initialSavings),
-          Financiamento_Estimado: formatBRL(simulation.estimatedFinancing),
-          Subsidio_Estimado:
-            simulation.estimatedSubsidy > 0
-              ? formatBRL(simulation.estimatedSubsidy)
-              : 'Sob consulta',
-          Parcela_Estimada: `${formatBRL(simulation.estimatedMonthlyInstallment)}/mês`,
-          Observacao: contextNote || 'Simulador padrão',
-          Origem_Google_Ads: attributionNote || 'Acesso direto / orgânico',
-        }),
-      });
+
+      if (web3FormsKey) {
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            subject: `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`,
+            from_name: 'Peterson Imóveis — Simulador',
+            replyto: email.trim(),
+            ...leadFields,
+          }),
+        });
+      } else {
+        // Use standard FormData POST to FormSubmit (triggers activation & avoids /ajax/ pre-activation block)
+        const formData = new FormData();
+        formData.append('_subject', `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`);
+        formData.append('_replyto', email.trim());
+        formData.append('_template', 'table');
+        formData.append('_captcha', 'false');
+        Object.entries(leadFields).forEach(([key, value]) => {
+          formData.append(key, value);
+        });
+
+        await fetch(`https://formsubmit.co/${BROKER_CONTACT.email}`, {
+          method: 'POST',
+          mode: 'no-cors',
+          signal: controller.signal,
+          body: formData,
+        });
+      }
       clearTimeout(timeoutId);
     } catch {
       // Do not block conversion confirmation or WhatsApp redirect if third-party email endpoint is slow

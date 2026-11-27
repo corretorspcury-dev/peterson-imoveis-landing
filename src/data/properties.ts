@@ -55,6 +55,9 @@ export const BROKER_CONTACT = {
   email: 'spimoveis.peterson@gmail.com',
   whatsapp: '5511923536209',
   whatsappDisplay: '(11) 92353-6209',
+  instagramUrl:
+    'https://www.instagram.com/petersonimoveissp?utm_source=qr&avpt=MWQwOXllNWlna3U3eA==',
+  instagramHandle: '@petersonimoveissp',
   city: 'São Paulo — SP',
   creciNotice: 'Consultoria Imobiliária Credenciada · Atendimento em toda a Grande São Paulo',
 };

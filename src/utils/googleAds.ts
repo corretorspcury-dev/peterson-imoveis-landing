@@ -277,7 +277,9 @@ export async function trackLeadConversion(payload: LeadConversionPayload): Promi
   return transactionId;
 }
 
-export function trackFollowUpContact(method: 'whatsapp' | 'email' | 'copy_summary'): void {
+export function trackFollowUpContact(
+  method: 'whatsapp' | 'email' | 'copy_summary' | 'instagram'
+): void {
   ensureGtagStub();
   window.gtag('event', 'contact', {
     method,
