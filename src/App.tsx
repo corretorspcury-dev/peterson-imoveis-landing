@@ -6,17 +6,13 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { DigitalJourney } from './components/DigitalJourney';
 import { AdvantagesBento } from './components/AdvantagesBento';
-import { PurchaseFacilities } from './components/PurchaseFacilities';
-import { FeaturedProperties } from './components/FeaturedProperties';
 import { LeadSimulator } from './components/LeadSimulator';
 import { ProofAndFaq } from './components/ProofAndFaq';
 import { Footer } from './components/Footer';
-import type { PropertyHighlight } from './data/properties';
 
 export default function App() {
-  const [selectedProperty, setSelectedProperty] =
-    useState<PropertyHighlight | null>(null);
   const [contextNote, setContextNote] = useState<string>('');
 
   const scrollToSimulator = () => {
@@ -26,19 +22,8 @@ export default function App() {
     }
   };
 
-  const handleConsultAdvantage = (note: string) => {
+  const handleStartGuidedSimulation = (note: string) => {
     setContextNote(note);
-    scrollToSimulator();
-  };
-
-  const handleSelectFacility = (facilityTitle: string) => {
-    setContextNote(`Simulação com foco em ${facilityTitle}`);
-    scrollToSimulator();
-  };
-
-  const handleSelectProperty = (property: PropertyHighlight) => {
-    setSelectedProperty(property);
-    setContextNote(`Solicitação de tabela e plantas: ${property.name}`);
     scrollToSimulator();
   };
 
@@ -48,13 +33,9 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection onStartSimulation={scrollToSimulator} />
-        <AdvantagesBento onConsultAdvantage={handleConsultAdvantage} />
-        <PurchaseFacilities onSelectFacilityForSimulation={handleSelectFacility} />
-        <FeaturedProperties onSelectProperty={handleSelectProperty} />
-        <LeadSimulator
-          selectedProperty={selectedProperty}
-          contextNote={contextNote}
-        />
+        <DigitalJourney onStartGuidedSimulation={handleStartGuidedSimulation} />
+        <AdvantagesBento onConsultAdvantage={handleStartGuidedSimulation} />
+        <LeadSimulator contextNote={contextNote} />
         <ProofAndFaq />
       </main>
 

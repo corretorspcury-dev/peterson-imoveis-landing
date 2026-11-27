@@ -14,11 +14,11 @@ export function ProofAndFaq() {
         {/* Attributable Buyer Outcomes */}
         <div>
           <div className="max-w-2xl mb-10">
-            <p className="text-sm font-semibold text-emerald-800 mb-2">
+            <p className="text-sm font-semibold text-[#C2410C] mb-2">
               Histórias de Aprovação
             </p>
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B2545]"
               style={{ textWrap: 'balance' }}
             >
               Quem trocou o aluguel pelo apartamento próprio em São Paulo
@@ -29,7 +29,7 @@ export function ProofAndFaq() {
             {TESTIMONIALS.map((item) => (
               <article
                 key={item.id}
-                className="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-5"
+                className="bg-[#F4F7FB] border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-4">
                   <div>
@@ -42,17 +42,17 @@ export function ProofAndFaq() {
                   </div>
 
                   <div className="pt-4 border-t border-slate-200">
-                    <p className="text-xs font-semibold text-emerald-800 mb-1">
+                    <p className="text-xs font-semibold text-[#C2410C] mb-1">
                       Resultado alcançado
                     </p>
-                    <p className="text-sm text-slate-900 font-medium leading-relaxed">
+                    <p className="text-sm text-[#0B2545] font-medium leading-relaxed">
                       {item.outcome}
                     </p>
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-slate-200">
-                  <p className="font-display text-sm font-bold text-slate-950">
+                  <p className="font-display text-sm font-bold text-[#0B2545]">
                     {item.clientName}
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -67,11 +67,11 @@ export function ProofAndFaq() {
         {/* FAQ Accordion */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-12 border-t border-slate-200">
           <div className="lg:col-span-4">
-            <p className="text-sm font-semibold text-emerald-800 mb-2">
+            <p className="text-sm font-semibold text-[#C2410C] mb-2">
               Dúvidas Frequentes
             </p>
             <h3
-              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2545]"
               style={{ textWrap: 'balance' }}
             >
               Respostas diretas antes da sua simulação
@@ -93,12 +93,12 @@ export function ProofAndFaq() {
                     onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
                     className="w-full min-h-[56px] py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
-                    <span className="font-display text-base sm:text-lg font-semibold text-slate-950 group-hover:text-emerald-800 transition-colors">
+                    <span className="font-display text-base sm:text-lg font-semibold text-[#0B2545] group-hover:text-[#C2410C] transition-colors">
                       {faq.question}
                     </span>
                     <ChevronDown
                       className={`w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-emerald-800' : ''
+                        isOpen ? 'rotate-180 text-[#C2410C]' : ''
                       }`}
                       aria-hidden="true"
                     />

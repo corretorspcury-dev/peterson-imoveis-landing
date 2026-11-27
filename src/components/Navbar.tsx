@@ -7,9 +7,9 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
+  { label: 'Como Funciona', href: '#jornada' },
   { label: 'Vantagens', href: '#vantagens' },
-  { label: 'Facilidades', href: '#facilidades' },
-  { label: 'Empreendimentos', href: '#empreendimentos' },
+  { label: 'Simulador', href: '#simulador' },
   { label: 'Dúvidas', href: '#depoimentos' },
 ];
 
@@ -22,7 +22,7 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#topo"
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+          className="font-display text-lg font-extrabold tracking-tight text-[#0B2545] whitespace-nowrap shrink-0"
         >
           {BROKER_CONTACT.brand}
         </a>
@@ -36,7 +36,7 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-2"
+              className="hover:text-[#0B2545] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-2"
             >
               {link.label}
             </a>
@@ -48,9 +48,9 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
           <button
             type="button"
             onClick={onNavigateToSimulator}
-            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Simular Crédito
+            Simular Online
           </button>
 
           <button
@@ -58,7 +58,7 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-slate-700 hover:text-slate-950 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#0B2545] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -74,7 +74,7 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[44px] flex items-center px-3 text-base font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 rounded-lg transition-colors"
+                className="min-h-[44px] flex items-center px-3 text-base font-medium text-slate-700 hover:text-[#0B2545] hover:bg-slate-50 rounded-lg transition-colors"
               >
                 {link.label}
               </a>
@@ -87,9 +87,9 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
                 setMobileMenuOpen(false);
                 onNavigateToSimulator();
               }}
-              className="w-full min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer"
+              className="w-full min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-lg transition-colors cursor-pointer"
             >
-              Simular Crédito Gratuitamente
+              Simular Online Gratuitamente
             </button>
           </div>
         </div>

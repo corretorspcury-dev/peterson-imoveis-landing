@@ -53,6 +53,8 @@ export const BROKER_CONTACT = {
   brand: 'Peterson Imóveis',
   consultant: 'Peterson',
   email: 'spimoveis.peterson@gmail.com',
+  whatsapp: '5511923536209',
+  whatsappDisplay: '(11) 92353-6209',
   city: 'São Paulo — SP',
   creciNotice: 'Consultoria Imobiliária Credenciada · Atendimento em toda a Grande São Paulo',
 };

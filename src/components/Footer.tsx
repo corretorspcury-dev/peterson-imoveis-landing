@@ -2,10 +2,10 @@ import { BROKER_CONTACT } from '../data/properties';
 
 export function Footer() {
   return (
-    <footer className="bg-slate-50 py-12">
+    <footer className="bg-[#F4F7FB] py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <div className="space-y-1.5">
-          <p className="font-display text-lg font-bold tracking-tight text-slate-950">
+          <p className="font-display text-lg font-bold tracking-tight text-[#0B2545]">
             {BROKER_CONTACT.brand}
           </p>
           <p className="text-sm text-slate-600">
@@ -14,8 +14,17 @@ export function Footer() {
           <p className="text-xs text-slate-500">
             Atendimento:{' '}
             <a
+              href={`https://wa.me/${BROKER_CONTACT.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#0B2545] hover:text-[#C2410C] underline underline-offset-2 tabular-nums"
+            >
+              WhatsApp {BROKER_CONTACT.whatsappDisplay}
+            </a>{' '}
+            ·{' '}
+            <a
               href={`mailto:${BROKER_CONTACT.email}`}
-              className="font-medium text-slate-700 hover:text-emerald-800 underline underline-offset-2"
+              className="font-medium text-[#0B2545] hover:text-[#C2410C] underline underline-offset-2"
             >
               {BROKER_CONTACT.email}
             </a>{' '}
@@ -27,17 +36,17 @@ export function Footer() {
           aria-label="Links do rodapé"
           className="flex flex-wrap items-center gap-6 text-sm font-medium text-slate-600"
         >
-          <a href="#vantagens" className="hover:text-slate-950 transition-colors">
+          <a href="#jornada" className="hover:text-[#0B2545] transition-colors">
+            Como Funciona
+          </a>
+          <a href="#vantagens" className="hover:text-[#0B2545] transition-colors">
             Vantagens
           </a>
-          <a href="#facilidades" className="hover:text-slate-950 transition-colors">
-            Facilidades
-          </a>
-          <a href="#empreendimentos" className="hover:text-slate-950 transition-colors">
-            Empreendimentos
-          </a>
-          <a href="#simulador" className="hover:text-slate-950 transition-colors">
+          <a href="#simulador" className="hover:text-[#0B2545] transition-colors">
             Simulador
+          </a>
+          <a href="#depoimentos" className="hover:text-[#0B2545] transition-colors">
+            Dúvidas
           </a>
         </nav>
       </div>
@@ -47,7 +56,7 @@ export function Footer() {
           © {new Date().getFullYear()} {BROKER_CONTACT.brand}. Simulações e condições
           sujeitas à aprovação bancária e disponibilidade das unidades.
         </p>
-        <p>Privacidade em conformidade com a LGPD.</p>
+        <p>Seus dados estão protegidos em conformidade com a LGPD.</p>
       </div>
     </footer>
   );
