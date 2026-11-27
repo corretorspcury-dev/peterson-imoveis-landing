@@ -1,0 +1,8 @@
+{
+  "name": "Peterson Imóveis — Comprar Seu Apê em São Paulo",
+  "description": "Consultoria imobiliária especializada para conquistar seu primeiro apartamento em São Paulo com entrada facilitada, uso do FGTS e subsídios habitacionais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
