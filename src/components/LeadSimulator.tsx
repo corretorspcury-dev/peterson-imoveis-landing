@@ -143,6 +143,10 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
 
     // Send lead automatically in background to Peterson's email
     const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
+    const formSubmitTarget = (
+      import.meta.env.VITE_FORMSUBMIT_TOKEN || BROKER_CONTACT.email
+    ).trim();
+
     const leadFields = {
       Nome: fullName.trim(),
       WhatsApp: whatsapp,
@@ -165,48 +169,81 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
       Origem_Google_Ads: attributionNote || 'Acesso direto / orgânico',
     };
 
-    try {
+    const dispatchLeadEmail = async () => {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      // FormSubmit's free SMTP relay can take 15-40s; never abort at 6s
+      const timeoutId = setTimeout(() => controller.abort(), 60000);
 
-      if (web3FormsKey) {
-        await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          signal: controller.signal,
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            subject: `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`,
-            from_name: 'Peterson Imóveis — Simulador',
-            replyto: email.trim(),
-            ...leadFields,
-          }),
-        });
-      } else {
-        // Use standard FormData POST to FormSubmit (triggers activation & avoids /ajax/ pre-activation block)
-        const formData = new FormData();
-        formData.append('_subject', `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`);
-        formData.append('_replyto', email.trim());
-        formData.append('_template', 'table');
-        formData.append('_captcha', 'false');
-        Object.entries(leadFields).forEach(([key, value]) => {
-          formData.append(key, value);
-        });
-
-        await fetch(`https://formsubmit.co/${BROKER_CONTACT.email}`, {
-          method: 'POST',
-          mode: 'no-cors',
-          signal: controller.signal,
-          body: formData,
-        });
+      try {
+        if (web3FormsKey) {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              access_key: web3FormsKey,
+              subject: `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`,
+              from_name: 'Peterson Imóveis — Simulador',
+              name: fullName.trim(),
+              email: email.trim(),
+              replyto: email.trim(),
+              ...leadFields,
+            }),
+          });
+          const data = (await response.json().catch(() => null)) as {
+            success?: boolean;
+            message?: string;
+          } | null;
+          if (!response.ok || data?.success === false) {
+            console.warn('Web3Forms dispatch warning:', data?.message || response.status);
+          }
+        } else {
+          const response = await fetch(`https://formsubmit.co/ajax/${formSubmitTarget}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              _subject: `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`,
+              _replyto: email.trim(),
+              _template: 'table',
+              _captcha: 'false',
+              name: fullName.trim(),
+              email: email.trim(),
+              ...leadFields,
+            }),
+          });
+          const data = (await response.json().catch(() => null)) as {
+            success?: boolean | string;
+            message?: string;
+          } | null;
+          if (!response.ok || data?.success === false || data?.success === 'false') {
+            console.warn(
+              'FormSubmit dispatch warning:',
+              data?.message || response.status
+            );
+          }
+        }
+      } catch (err) {
+        console.warn('Lead email dispatch failed:', err);
+      } finally {
+        clearTimeout(timeoutId);
       }
-      clearTimeout(timeoutId);
-    } catch {
-      // Do not block conversion confirmation or WhatsApp redirect if third-party email endpoint is slow
-    }
+    };
+
+    const emailDispatchPromise = dispatchLeadEmail();
+
+    // Wait briefly so fast providers (Web3Forms) finish before transitioning,
+    // while slower relays (FormSubmit) continue running uninterrupted in background.
+    await Promise.race([
+      emailDispatchPromise,
+      new Promise<void>((resolve) => setTimeout(resolve, 2500)),
+    ]);
 
     await trackLeadConversion({
       email,
