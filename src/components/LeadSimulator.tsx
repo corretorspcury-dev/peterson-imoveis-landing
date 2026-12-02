@@ -42,7 +42,7 @@ const TYPOLOGIES = [
   '1 Dormitório',
   'Studio',
 ];
-const PRICE_TARGETS = [220000, 260000, 300000, 350000];
+const DEFAULT_REFERENCE_PRICE = 260000;
 
 function formatPhoneBR(raw: string): string {
   const digits = raw.replace(/\D/g, '').slice(0, 11);
@@ -64,21 +64,17 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
   const [fgtsBalance, setFgtsBalance] = useState<number>(15000);
   const [initialSavings, setInitialSavings] = useState<number>(5000);
 
-  // Step 2: Region, typology & income composition
+  // Step 2: Region & typology
   const [targetRegion, setTargetRegion] = useState<string>(REGIONS[0]);
   const [typology, setTypology] = useState<string>(TYPOLOGIES[0]);
-  const [targetPrice, setTargetPrice] = useState<number>(260000);
-  const [buyingMode, setBuyingMode] = useState<'Individual' | 'Composição de renda'>(
-    'Composição de renda'
-  );
 
   // Step 3: Lead contact & conversion
   const [fullName, setFullName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
-  const [contactPreference, setContactPreference] = useState<
-    'WhatsApp' | 'Ligação' | 'E-mail'
-  >('WhatsApp');
+  const [contactPreference, setContactPreference] = useState<'WhatsApp' | 'Ligação'>(
+    'WhatsApp'
+  );
   const [lgpdAccepted, setLgpdAccepted] = useState(true);
   const [errors, setErrors] = useState<{
     fullName?: string;
@@ -96,7 +92,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
     monthlyIncome,
     effectiveFgts,
     initialSavings,
-    targetPrice
+    DEFAULT_REFERENCE_PRICE
   );
 
   const handlePhoneChange = (value: string) => {
@@ -108,7 +104,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
 
   const attribution = getStoredAttribution();
   const attributionNote = formatAttributionNote(attribution);
-  const summaryText = `Olá Peterson! Fiz uma simulação online:\n• Nome: ${fullName}\n• Modalidade: ${buyingMode}\n• Região desejada: ${targetRegion}\n• Tipologia: ${typology} (referência ${formatBRL(targetPrice)})\n• Renda familiar bruta: ${formatBRL(monthlyIncome)}\n• Saldo FGTS: ${formatBRL(effectiveFgts)}\n• Recurso inicial: ${formatBRL(initialSavings)}\n• Financiamento estimado: ${formatBRL(simulation.estimatedFinancing)}\n• Subsídio estimado: ${formatBRL(simulation.estimatedSubsidy)}\n• Parcela estimada: ${formatBRL(simulation.estimatedMonthlyInstallment)}/mês\n• Contato: ${whatsapp} · ${email}${contextNote ? `\n• Observação: ${contextNote}` : ''}${attributionNote ? `\n• Origem do anúncio: ${attributionNote}` : ''}`;
+  const summaryText = `Olá Peterson! Fiz uma simulação online:\n• Nome: ${fullName}\n• Região desejada: ${targetRegion}\n• Tipologia: ${typology}\n• Renda familiar bruta: ${formatBRL(monthlyIncome)}\n• Saldo FGTS: ${formatBRL(effectiveFgts)}\n• Recurso inicial: ${formatBRL(initialSavings)}\n• Financiamento estimado: ${formatBRL(simulation.estimatedFinancing)}\n• Subsídio estimado: ${formatBRL(simulation.estimatedSubsidy)}\n• Parcela estimada: ${formatBRL(simulation.estimatedMonthlyInstallment)}/mês\n• Canal preferido: ${contactPreference}\n• Contato: ${whatsapp} · ${email}${contextNote ? `\n• Observação: ${contextNote}` : ''}${attributionNote ? `\n• Origem do anúncio: ${attributionNote}` : ''}`;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -152,10 +148,8 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
       WhatsApp: whatsapp,
       Email: email.trim(),
       Preferencia_de_Contato: contactPreference,
-      Modalidade: buyingMode,
       Regiao_Desejada: targetRegion,
       Tipologia: typology,
-      Faixa_de_Valor: formatBRL(targetPrice),
       Renda_Familiar_Bruta: formatBRL(monthlyIncome),
       Saldo_FGTS: formatBRL(effectiveFgts),
       Reserva_Inicial: formatBRL(initialSavings),
@@ -373,8 +367,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                 Perfil buscado:{' '}
                 <strong className="text-white">
                   {typology} · {targetRegion}
-                </strong>{' '}
-                (ref. {formatBRL(targetPrice)})
+                </strong>
               </p>
               <p>
                 Valores referenciais preliminares. A aprovação exata depende da
@@ -627,63 +620,6 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                       </div>
                     </div>
 
-                    <div>
-                      <span className="block text-sm font-semibold text-[#0B2545] mb-2">
-                        Faixa aproximada do imóvel desejado
-                      </span>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        {PRICE_TARGETS.map((price) => (
-                          <button
-                            key={price}
-                            type="button"
-                            onClick={() => setTargetPrice(price)}
-                            className={`min-h-[40px] px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors tabular-nums cursor-pointer ${
-                              targetPrice === price
-                                ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
-                            }`}
-                          >
-                            {formatBRL(price)}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <span className="block text-sm font-semibold text-[#0B2545] mb-2">
-                        Como será feita a compra?
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {(['Individual', 'Composição de renda'] as const).map(
-                          (mode) => (
-                            <button
-                              key={mode}
-                              type="button"
-                              onClick={() => setBuyingMode(mode)}
-                              className={`min-h-[52px] px-4 py-3 text-left rounded-lg border transition-colors cursor-pointer ${
-                                buyingMode === mode
-                                  ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                                  : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-300'
-                              }`}
-                            >
-                              <p className="text-sm font-semibold">{mode}</p>
-                              <p
-                                className={`text-xs mt-0.5 ${
-                                  buyingMode === mode
-                                    ? 'text-slate-200'
-                                    : 'text-slate-500'
-                                }`}
-                              >
-                                {mode === 'Individual'
-                                  ? 'Financiamento apenas no meu CPF'
-                                  : 'Somando renda com até 3 pessoas'}
-                              </p>
-                            </button>
-                          )
-                        )}
-                      </div>
-                    </div>
-
                     <div className="flex flex-col sm:flex-row gap-3 pt-2">
                       <button
                         type="button"
@@ -803,8 +739,8 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                       <span className="block text-sm font-semibold text-[#0B2545] mb-2">
                         Canal preferido de atendimento
                       </span>
-                      <div className="grid grid-cols-3 gap-2 p-1 bg-slate-100 rounded-lg border border-slate-200">
-                        {(['WhatsApp', 'Ligação', 'E-mail'] as const).map((option) => (
+                      <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-lg border border-slate-200">
+                        {(['WhatsApp', 'Ligação'] as const).map((option) => (
                           <button
                             key={option}
                             type="button"
@@ -906,12 +842,6 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                     <span className="text-slate-600">Região e tipologia</span>
                     <span className="font-semibold text-[#0B2545] text-right">
                       {typology} · {targetRegion}
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <span className="text-slate-600">Modalidade</span>
-                    <span className="font-semibold text-[#0B2545]">
-                      {buyingMode}
                     </span>
                   </div>
                   <div className="flex justify-between gap-4">
