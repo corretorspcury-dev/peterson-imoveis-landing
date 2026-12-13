@@ -36,6 +36,14 @@ const MAX_QUEUE_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias
 const ATTEMPT_TIMEOUT_MS = 15000;
 const RETRY_DELAY_MS = 1200;
 
+// Chave pública do Web3Forms (formulário "Peterson - Contato"). É uma chave
+// pública por desenho e o próprio Web3Forms diz que ela pode ir no código
+// do site — com a variável de ambiente ela já iria para o pacote público
+// da página de qualquer jeito. Fica aqui como reserva caso
+// VITE_WEB3FORMS_KEY não esteja configurada no Vercel; a variável, quando
+// existir, tem prioridade.
+const FALLBACK_WEB3FORMS_KEY = '79e23225-dff1-4c9a-adad-b0f7b689682e';
+
 interface QueuedLead {
   id: string;
   createdAt: number;
@@ -189,7 +197,9 @@ async function tryProviders(
   lead: LeadPayload,
   subject: string
 ): Promise<boolean> {
-  const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
+  const web3FormsKey = (
+    import.meta.env.VITE_WEB3FORMS_KEY || FALLBACK_WEB3FORMS_KEY
+  ).trim();
   const formSubmitTarget = (
     import.meta.env.VITE_FORMSUBMIT_TOKEN || BROKER_CONTACT.email
   ).trim();
