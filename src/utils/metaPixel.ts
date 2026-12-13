@@ -4,6 +4,15 @@
  * O ID vem da variável VITE_META_PIXEL_ID (Vercel → Environment
  * Variables). Sem o ID, não faz nada. Dispara PageView na abertura
  * e Lead quando uma simulação é concluída.
+ *
+ * Reserva: como o painel da Vercel está inacessível (o projeto vive
+ * no time "peterson-imoveis", que a conta spimoveis.peterson@gmail.com
+ * não enxerga), o ID do Pixel "Barba de pixel" (1044788514710963,
+ * portfólio Shark Consultor Imobiliário) fica também no código como
+ * reserva. O ID do Pixel é público por desenho — ele aparece no
+ * código-fonte da página de qualquer site com Pixel instalado — então
+ * isso não expõe nada a mais. A variável no Vercel, quando existir,
+ * tem prioridade.
  */
 
 type FbqFn = ((...args: unknown[]) => void) & {
@@ -18,7 +27,11 @@ declare global {
   }
 }
 
-const META_PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID || '').trim();
+const FALLBACK_META_PIXEL_ID = '1044788514710963';
+
+const META_PIXEL_ID = (
+  import.meta.env.VITE_META_PIXEL_ID || FALLBACK_META_PIXEL_ID
+).trim();
 
 let pixelInitialized = false;
 
