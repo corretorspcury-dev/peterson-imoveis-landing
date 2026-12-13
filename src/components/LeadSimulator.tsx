@@ -21,6 +21,8 @@ import {
   trackLeadConversion,
   trackSimulatorInteraction,
 } from '../utils/googleAds';
+import { deliverLead, type LeadPayload } from '../utils/leadDelivery';
+import { trackMetaLead } from '../utils/metaPixel';
 
 interface LeadSimulatorProps {
   contextNote: string;
@@ -85,6 +87,9 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<
+    'idle' | 'sending' | 'sent' | 'failed'
+  >('idle');
 
   const effectiveFgts = hasFgts ? fgtsBalance : 0;
 
@@ -137,13 +142,8 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
     setErrors({});
     setIsSubmitting(true);
 
-    // Send lead automatically in background to Peterson's email
-    const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
-    const formSubmitTarget = (
-      import.meta.env.VITE_FORMSUBMIT_TOKEN || BROKER_CONTACT.email
-    ).trim();
-
-    const leadFields = {
+    // Envio com retentativa e fila local (ver src/utils/leadDelivery.ts)
+    const leadFields: LeadPayload = {
       Nome: fullName.trim(),
       WhatsApp: whatsapp,
       Email: email.trim(),
@@ -163,81 +163,16 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
       Origem_Google_Ads: attributionNote || 'Acesso direto / orgânico',
     };
 
-    const dispatchLeadEmail = async () => {
-      const controller = new AbortController();
-      // FormSubmit's free SMTP relay can take 15-40s; never abort at 6s
-      const timeoutId = setTimeout(() => controller.abort(), 60000);
+    // Envio com retentativa e fila local; o resultado atualiza a tela de
+    // sucesso quando chega, sem travar a transição.
+    setEmailStatus('sending');
+    const subject = `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`;
+    void deliverLead(leadFields, subject).then((result) => {
+      setEmailStatus(result === 'sent' ? 'sent' : 'failed');
+    });
 
-      try {
-        if (web3FormsKey) {
-          const response = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            signal: controller.signal,
-            body: JSON.stringify({
-              access_key: web3FormsKey,
-              subject: `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`,
-              from_name: 'Peterson Imóveis — Simulador',
-              name: fullName.trim(),
-              email: email.trim(),
-              replyto: email.trim(),
-              ...leadFields,
-            }),
-          });
-          const data = (await response.json().catch(() => null)) as {
-            success?: boolean;
-            message?: string;
-          } | null;
-          if (!response.ok || data?.success === false) {
-            console.warn('Web3Forms dispatch warning:', data?.message || response.status);
-          }
-        } else {
-          const response = await fetch(`https://formsubmit.co/ajax/${formSubmitTarget}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            signal: controller.signal,
-            body: JSON.stringify({
-              _subject: `Novo Lead Simulador: ${fullName.trim()} (${whatsapp})`,
-              _replyto: email.trim(),
-              _template: 'table',
-              _captcha: 'false',
-              name: fullName.trim(),
-              email: email.trim(),
-              ...leadFields,
-            }),
-          });
-          const data = (await response.json().catch(() => null)) as {
-            success?: boolean | string;
-            message?: string;
-          } | null;
-          if (!response.ok || data?.success === false || data?.success === 'false') {
-            console.warn(
-              'FormSubmit dispatch warning:',
-              data?.message || response.status
-            );
-          }
-        }
-      } catch (err) {
-        console.warn('Lead email dispatch failed:', err);
-      } finally {
-        clearTimeout(timeoutId);
-      }
-    };
-
-    const emailDispatchPromise = dispatchLeadEmail();
-
-    // Wait briefly so fast providers (Web3Forms) finish before transitioning,
-    // while slower relays (FormSubmit) continue running uninterrupted in background.
-    await Promise.race([
-      emailDispatchPromise,
-      new Promise<void>((resolve) => setTimeout(resolve, 2500)),
-    ]);
+    // Mantém a transição rápida: o envio continua em segundo plano.
+    await new Promise<void>((resolve) => setTimeout(resolve, 2500));
 
     await trackLeadConversion({
       email,
@@ -248,6 +183,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
       monthlyIncome,
       lgpdConsent: lgpdAccepted,
     });
+    trackMetaLead(simulation.estimatedFinancing);
 
     setIsSubmitting(false);
     setSubmitted(true);
@@ -275,6 +211,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
   const handleReset = () => {
     setSubmitted(false);
     setCopiedSummary(false);
+    setEmailStatus('idle');
     setStep(1);
   };
 
@@ -820,20 +757,39 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                   />
                   <div>
                     <h3 className="font-display text-2xl font-bold text-[#0B2545]">
-                      Simulação enviada com sucesso
+                      {emailStatus === 'failed'
+                        ? 'Simulação registrada'
+                        : 'Simulação enviada com sucesso'}
                     </h3>
                     <p className="mt-1 text-sm text-slate-600 leading-relaxed">
                       Obrigado,{' '}
                       <span className="font-semibold text-[#0B2545]">
                         {fullName}
                       </span>
-                      . Seus dados foram enviados ao consultor Peterson para
-                      atendimento via{' '}
-                      <span className="font-semibold text-[#0B2545]">
-                        {contactPreference}
-                      </span>
-                      .
+                      .{' '}
+                      {emailStatus === 'failed'
+                        ? 'O envio automático por e-mail falhou, mas seus dados ficaram salvos e vamos tentar de novo. Para garantir seu atendimento agora, chama o Peterson no WhatsApp abaixo, o resumo já está pronto.'
+                        : 'Seus dados foram enviados ao consultor Peterson para atendimento via '}
+                      {emailStatus !== 'failed' && (
+                        <span className="font-semibold text-[#0B2545]">
+                          {contactPreference}
+                        </span>
+                      )}
+                      {emailStatus !== 'failed' && '.'}
                     </p>
+                    {emailStatus === 'failed' && (
+                      <div className="mt-3 flex items-start gap-2.5 rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900">
+                        <AlertCircle
+                          className="w-5 h-5 shrink-0 text-amber-600"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          Não conseguimos enviar sua simulação por e-mail
+                          agora. Não perca seu atendimento: chama no WhatsApp
+                          abaixo com o resumo pronto.
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
