@@ -50,7 +50,7 @@ export const IMAGES = {
 } as const;
 
 export const BROKER_CONTACT = {
-  brand: 'Peterson Imóveis',
+  brand: 'Simulador Minha Casa Minha Vida',
   consultant: 'Peterson',
   email: 'spimoveis.peterson@gmail.com',
   whatsapp: '5511923536209',

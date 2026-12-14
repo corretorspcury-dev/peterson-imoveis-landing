@@ -22,7 +22,7 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#topo"
-          className="font-display text-lg font-extrabold tracking-tight text-[#0B2545] whitespace-nowrap shrink-0"
+          className="font-display text-sm sm:text-lg font-extrabold tracking-tight text-[#0B2545] whitespace-nowrap shrink-0"
         >
           {BROKER_CONTACT.brand}
         </a>
