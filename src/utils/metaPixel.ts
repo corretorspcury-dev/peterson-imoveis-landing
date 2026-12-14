@@ -13,17 +13,29 @@
  * código-fonte da página de qualquer site com Pixel instalado — então
  * isso não expõe nada a mais. A variável no Vercel, quando existir,
  * tem prioridade.
+ *
+ * Carregamento: usa o código-base OFICIAL da Meta (o snippet de
+ * instalação do Pixel), sem adaptações. A versão anterior deste arquivo
+ * usava um stub escrito à mão que não tinha o `callMethod`/`push` do
+ * snippet oficial; com ele, o PageView chegava, mas o evento Lead
+ * nunca chegava à Meta — nem pelo envio da simulação, nem por um
+ * `fbq('track', 'Lead')` manual no console (testes de 14/12/2026).
+ * Por isso o carregamento foi trocado pelo snippet oficial, mantendo
+ * o mesmo ID e o mesmo `trackMetaLead`.
  */
 
 type FbqFn = ((...args: unknown[]) => void) & {
   queue: unknown[][];
   loaded?: boolean;
   version?: string;
+  callMethod?: (...args: unknown[]) => void;
+  push?: FbqFn;
 };
 
 declare global {
   interface Window {
     fbq?: FbqFn;
+    _fbq?: FbqFn;
   }
 }
 
@@ -41,21 +53,36 @@ export function initMetaPixel(): void {
   }
   pixelInitialized = true;
 
+  // Código-base oficial da Meta, traduzido literalmente para TypeScript.
+  // Não simplificar: o stub precisa do `callMethod` e do `push`, que o
+  // fbevents.js usa para assumir as chamadas enfileiradas.
   if (!window.fbq) {
     const queue: unknown[][] = [];
     const fbq = ((...args: unknown[]) => {
-      queue.push(args);
+      if (fbq.callMethod) {
+        fbq.callMethod(...args);
+      } else {
+        queue.push(args);
+      }
     }) as FbqFn;
-    fbq.queue = queue;
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq;
     fbq.loaded = true;
     fbq.version = '2.0';
+    fbq.queue = queue;
     window.fbq = fbq;
   }
 
-  const script = document.createElement('script');
+  const doc = window.document;
+  const script = doc.createElement('script');
   script.async = true;
   script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  document.head.appendChild(script);
+  const firstScript = doc.getElementsByTagName('script')[0];
+  if (firstScript && firstScript.parentNode) {
+    firstScript.parentNode.insertBefore(script, firstScript);
+  } else {
+    doc.head.appendChild(script);
+  }
 
   window.fbq('init', META_PIXEL_ID);
   window.fbq('track', 'PageView');
