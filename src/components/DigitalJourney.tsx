@@ -29,7 +29,7 @@ const DIGITAL_STEPS = [
     step: '04',
     title: 'Aprove e assine sem filas',
     summary:
-      'Envie os documentos de forma digital com acompanhamento gratuito do Peterson até a aprovação na Caixa e assinatura.',
+      'Envie os documentos de forma digital com acompanhamento gratuito até a aprovação na Caixa e assinatura.',
   },
 ];
 

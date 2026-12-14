@@ -138,7 +138,7 @@ async function sendViaWeb3Forms(
       {
         access_key: accessKey,
         subject,
-        from_name: 'Peterson Imóveis — Simulador',
+        from_name: 'Simulador Minha Casa Minha Vida',
         name: lead.Nome,
         email: lead.Email,
         replyto: lead.Email,

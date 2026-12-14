@@ -41,7 +41,7 @@ export function HeroSection({ onStartSimulation }: HeroSectionProps) {
               <span aria-hidden="true">·</span>
               <span>São Paulo e Região</span>
               <span aria-hidden="true">·</span>
-              <span>Consultoria Peterson</span>
+              <span>Consultoria Especializada</span>
             </div>
 
             <h1

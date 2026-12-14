@@ -116,7 +116,7 @@ export function AdvantagesBento({ onConsultAdvantage }: AdvantagesBentoProps) {
                   Em lançamentos selecionados, o ITBI e o registro em cartório
                   são custeados pela construtora — uma economia média de R$ 6.000
                   a R$ 11.000. Toda a etapa bancária na Caixa é acompanhada
-                  gratuitamente pelo Peterson.
+                  gratuitamente.
                 </p>
               </div>
               <div className="sm:col-span-5 bg-white border border-slate-200 rounded-lg p-5 space-y-2.5">

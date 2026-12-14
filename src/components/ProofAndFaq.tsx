@@ -79,7 +79,7 @@ export function ProofAndFaq() {
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
                 Veja entregas de chaves, visitas a decorados em São Paulo e dicas
                 práticas de aprovação de crédito diretamente no perfil oficial do
-                consultor Peterson.
+                consultor.
               </p>
             </div>
 

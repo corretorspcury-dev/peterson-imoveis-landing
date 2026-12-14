@@ -156,7 +156,7 @@ export const PURCHASE_FACILITIES: PurchaseFacility[] = [
     ],
     steps: [
       'Consulte seu saldo atualizado diretamente pelo aplicativo oficial do FGTS.',
-      'Envie os extratos básicos para análise prévia com o Peterson.',
+      'Envie os extratos básicos para análise prévia com o consultor.',
       'Aplicamos o valor na composição da entrada antes de parcelar a diferença.',
     ],
     eligibilityNote:
@@ -219,7 +219,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     neighborhood: 'Tucuruvi · Zona Norte',
     propertyType: 'Apartamento 2 Dormitórios · 38m²',
     before: 'Autônomo com movimentação em conta, havia recebido recusa em tentativas anteriores por falta de organização documental.',
-    outcome: 'Com orientação contábil e comprovação correta de renda junto ao Peterson, obteve carta de crédito aprovada e parcelou a entrada em 36 meses.',
+    outcome: 'Com orientação contábil e comprovação correta de renda junto ao consultor, obteve carta de crédito aprovada e parcelou a entrada em 36 meses.',
   },
   {
     id: 'patricia-lima',
@@ -240,7 +240,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'custo-consultoria',
-    question: 'A simulação e a consultoria do corretor Peterson têm algum custo?',
+    question: 'A simulação e a consultoria do corretor têm algum custo?',
     answer:
       'Não. Todo o atendimento consultivo — desde a simulação de crédito, orientação sobre documentos, envio para aprovação na Caixa Econômica Federal até a visita aos decorados — é 100% gratuito para o comprador.',
   },

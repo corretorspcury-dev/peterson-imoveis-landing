@@ -587,7 +587,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                         Onde você quer receber a simulação e opções personalizadas?
                       </h3>
                       <p className="mt-1 text-sm text-slate-600">
-                        O consultor Peterson envia o fluxo detalhado das parcelas e
+                        O consultor envia o fluxo detalhado das parcelas e
                         as melhores opções na região escolhida.
                       </p>
                     </div>
@@ -708,7 +708,7 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                         />
                         <span className="text-xs text-slate-600 leading-relaxed">
                           Seus dados estão protegidos conforme a LGPD. Autorizo o
-                          contato do consultor Peterson ({BROKER_CONTACT.email})
+                          contato do consultor ({BROKER_CONTACT.email})
                           para envio da simulação.
                         </span>
                       </label>
@@ -768,8 +768,8 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
                       </span>
                       .{' '}
                       {emailStatus === 'failed'
-                        ? 'O envio automático por e-mail falhou, mas seus dados ficaram salvos e vamos tentar de novo. Para garantir seu atendimento agora, chama o Peterson no WhatsApp abaixo, o resumo já está pronto.'
-                        : 'Seus dados foram enviados ao consultor Peterson para atendimento via '}
+                        ? 'O envio automático por e-mail falhou, mas seus dados ficaram salvos e vamos tentar de novo. Para garantir seu atendimento agora, chama no WhatsApp abaixo, o resumo já está pronto.'
+                        : 'Seus dados foram enviados ao consultor para atendimento via '}
                       {emailStatus !== 'failed' && (
                         <span className="font-semibold text-[#0B2545]">
                           {contactPreference}
