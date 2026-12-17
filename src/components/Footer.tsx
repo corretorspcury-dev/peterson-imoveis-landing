@@ -57,6 +57,9 @@ export function Footer() {
           <a href="#depoimentos" className="hover:text-[#0B2545] transition-colors">
             Dúvidas
           </a>
+          <a href="/privacidade.html" className="hover:text-[#0B2545] transition-colors">
+            Privacidade
+          </a>
         </nav>
       </div>
 
