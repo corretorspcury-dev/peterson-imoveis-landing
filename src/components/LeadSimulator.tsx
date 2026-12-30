@@ -374,8 +374,11 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
               />
             </div>
           </div>
-          <p className="mb-3 text-4xl font-bold leading-tight text-[#FF8A16] tracking-wide sm:text-5xl">
-            SIMULADOR ONLINE · NOVAS TAXAS 2027
+          <p
+            className="mb-3 text-4xl font-bold leading-tight text-[#FF8A16] sm:text-5xl"
+            style={{ textWrap: 'balance' }}
+          >
+            SIMULADOR ONLINE · TAXAS REDUZIDAS PARA 2027
           </p>
           <h1
             className="font-display text-3xl sm:text-4xl font-bold tracking-tight"
@@ -637,9 +640,6 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
           <div ref={resultRef} className="mt-8 scroll-mt-6">
             <div className="bg-white text-slate-900 rounded-xl p-6 sm:p-8 border border-slate-200 space-y-6">
               <div>
-                <p className="inline-block text-xs font-bold text-white bg-[#001FBB] rounded-full px-3 py-1 mb-3">
-                  NOVAS TAXAS 2027 · VÁLIDAS A PARTIR DE 04/01/2027
-                </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#001FBB]">
                   Sua simulação está pronta.
                 </h2>
