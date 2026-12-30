@@ -28,7 +28,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-950">
-      <Navbar onNavigateToSimulator={scrollToSimulator} />
+      <Navbar />
 
       <main className="flex-1">
         {/* O simulador é a primeira coisa da página (rebuild MCMV 2027).
