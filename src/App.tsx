@@ -5,7 +5,6 @@
 
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
 import { DigitalJourney } from './components/DigitalJourney';
 import { AdvantagesBento } from './components/AdvantagesBento';
 import { LeadSimulator } from './components/LeadSimulator';
@@ -32,10 +31,12 @@ export default function App() {
       <Navbar onNavigateToSimulator={scrollToSimulator} />
 
       <main className="flex-1">
-        <HeroSection onStartSimulation={scrollToSimulator} />
+        {/* O simulador é a primeira coisa da página (rebuild MCMV 2027).
+            O HeroSection antigo saiu da página — o arquivo continua no
+            repo, mas não é mais renderizado. */}
+        <LeadSimulator contextNote={contextNote} />
         <DigitalJourney onStartGuidedSimulation={handleStartGuidedSimulation} />
         <AdvantagesBento onConsultAdvantage={handleStartGuidedSimulation} />
-        <LeadSimulator contextNote={contextNote} />
         <ProofAndFaq />
       </main>
 

@@ -8,6 +8,13 @@
  * Agora: tenta Web3Forms (se configurado) e depois FormSubmit, com
  * retentativa. Se tudo falhar, o lead fica numa fila local
  * (localStorage) e é reenviado automaticamente na próxima visita.
+ *
+ * Rebuild MCMV 2027: o e-mail do lead passou a ser OPCIONAL (o fluxo
+ * novo pede só nome + WhatsApp depois do resultado). Quando não há
+ * e-mail, o `replyto`/`_replyto` é omitido em vez de ir vazio.
+ * Campos novos do fluxo 2027: nascimento, qualificação (mais de um
+ * comprador, imóvel próprio, benefício anterior, carteira 3+ anos),
+ * taxa aplicada, prazo, faixa e empreendimento recomendado.
  */
 
 import { BROKER_CONTACT } from '../data/properties';
@@ -15,7 +22,7 @@ import { BROKER_CONTACT } from '../data/properties';
 export interface LeadPayload {
   Nome: string;
   WhatsApp: string;
-  Email: string;
+  Email?: string;
   Preferencia_de_Contato: string;
   Regiao_Desejada: string;
   Tipologia: string;
@@ -27,6 +34,15 @@ export interface LeadPayload {
   Parcela_Estimada: string;
   Observacao: string;
   Origem_Google_Ads: string;
+  Data_Nascimento_Comprador?: string;
+  Mais_De_Um_Comprador_Ou_Dependente?: string;
+  Possui_Imovel_Proprio?: string;
+  Ja_Beneficiado_MCMV?: string;
+  Carteira_Assinada_3_Anos?: string;
+  Taxa_Aplicada?: string;
+  Prazo_Meses?: string;
+  Faixa_MCMV?: string;
+  Empreendimento_Recomendado?: string;
 }
 
 export type DeliveryResult = 'sent' | 'queued';
@@ -140,8 +156,8 @@ async function sendViaWeb3Forms(
         subject,
         from_name: 'Simulador Minha Casa Minha Vida',
         name: lead.Nome,
-        email: lead.Email,
-        replyto: lead.Email,
+        email: lead.Email || '',
+        ...(lead.Email?.trim() ? { replyto: lead.Email } : {}),
         ...lead,
       },
       ATTEMPT_TIMEOUT_MS
@@ -170,11 +186,11 @@ async function sendViaFormSubmit(
       `https://formsubmit.co/ajax/${target}`,
       {
         _subject: subject,
-        _replyto: lead.Email,
+        ...(lead.Email?.trim() ? { _replyto: lead.Email } : {}),
         _template: 'table',
         _captcha: 'false',
         name: lead.Nome,
-        email: lead.Email,
+        email: lead.Email || '',
         ...lead,
       },
       ATTEMPT_TIMEOUT_MS
