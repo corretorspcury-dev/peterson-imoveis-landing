@@ -7,10 +7,10 @@ const GOOGLE_REVIEW_URL =
   'https://search.google.com/local/writereview?placeid=ChIJ0aYvLzNZzpQRlNXGaK-QFao';
 
 // Texto completo do convite — vai no aria-label/title do link (o selo é
-// a parte visual); a versão curta aparece como legenda ao lado do selo
-// no desktop largo e abaixo dele no menu mobile.
+// a parte visual); a versão em 3 linhas aparece ao lado do selo no
+// desktop largo e abaixo dele no menu mobile.
 const REVIEW_ASK =
-  'Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva apenas alguns segundos';
+  'Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva apenas 15 segundos';
 
 const NAV_LINKS = [
   { label: 'Como Funciona', href: '#jornada' },
@@ -52,8 +52,10 @@ export function Navbar() {
         {/* Zone 3: 1 primary action — selo "Avaliações Verificadas" do
             Google como botão clicável para a página de avaliação.
             O selo (674x246, usado como está, com as 5 estrelas) é o
-            elemento de atenção; a legenda curta aparece só em xl, onde
-            cabe sem apertar wordmark + 4 links + selo. Visível em sm
+            elemento de atenção; o texto em 3 linhas ("GOSTOU? / ME
+            AVALIE NO GOOGLE / (leva apenas 15 segundos)", conforme o
+            mockup dele) aparece ao lado do selo só em xl, onde cabe
+            sem apertar wordmark + 4 links + selo. Visível em sm
             (nav oculta) e lg+; escondido em md, onde wordmark + 4 links
             + selo não cabem — nessa faixa o botão fica no menu mobile.
             O texto completo do convite vai no aria-label/title. */}
@@ -71,8 +73,16 @@ export function Navbar() {
               alt=""
               className="h-12 lg:h-14 w-auto"
             />
-            <span className="hidden xl:block max-w-[140px] text-xs font-semibold leading-snug text-left text-[#0B2545]">
-              Gostou? Me avalie no Google
+            <span className="hidden xl:block text-center leading-tight text-[#0B2545]">
+              <span className="block text-base font-extrabold tracking-tight">
+                GOSTOU?
+              </span>
+              <span className="block text-sm font-bold tracking-tight">
+                ME AVALIE NO GOOGLE
+              </span>
+              <span className="block text-[11px] font-normal text-slate-500">
+                (leva apenas 15 segundos)
+              </span>
             </span>
           </a>
 
@@ -119,8 +129,16 @@ export function Navbar() {
                 className="h-16 w-auto"
               />
             </a>
-            <p className="mt-2 text-center text-sm font-semibold text-[#0B2545]">
-              Gostou? Me avalie no Google
+            <p className="mt-2 text-center leading-tight text-[#0B2545]">
+              <span className="block text-base font-extrabold tracking-tight">
+                GOSTOU?
+              </span>
+              <span className="block text-sm font-bold tracking-tight">
+                ME AVALIE NO GOOGLE
+              </span>
+              <span className="block text-xs font-normal text-slate-500">
+                (leva apenas 15 segundos)
+              </span>
             </p>
           </div>
         </div>
