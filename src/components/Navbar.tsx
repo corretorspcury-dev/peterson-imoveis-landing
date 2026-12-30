@@ -1,9 +1,16 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BROKER_CONTACT } from '../data/properties';
+import { GOOGLE_REVIEW_BADGE_DATA_URI } from '../data/googleReviewBadge';
 
 const GOOGLE_REVIEW_URL =
   'https://search.google.com/local/writereview?placeid=ChIJ0aYvLzNZzpQRlNXGaK-QFao';
+
+// Texto completo do convite — vai no aria-label/title do link (o selo é
+// a parte visual); a versão curta aparece como legenda ao lado do selo
+// no desktop largo e abaixo dele no menu mobile.
+const REVIEW_ASK =
+  'Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva apenas alguns segundos';
 
 const NAV_LINKS = [
   { label: 'Como Funciona', href: '#jornada' },
@@ -42,20 +49,31 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary action — botão de avaliação no Google.
-            Texto longo: quebra em 2 linhas (text-xs, max-w 330px).
-            Visível em sm (nav oculta) e lg+; escondido em md, onde
-            wordmark + 4 links + botão não cabem — nessa faixa o botão
-            fica no menu mobile. */}
+        {/* Zone 3: 1 primary action — selo "Avaliações Verificadas" do
+            Google como botão clicável para a página de avaliação.
+            O selo (674x246, usado como está, com as 5 estrelas) é o
+            elemento de atenção; a legenda curta aparece só em xl, onde
+            cabe sem apertar wordmark + 4 links + selo. Visível em sm
+            (nav oculta) e lg+; escondido em md, onde wordmark + 4 links
+            + selo não cabem — nessa faixa o botão fica no menu mobile.
+            O texto completo do convite vai no aria-label/title. */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex md:hidden lg:inline-flex items-center justify-center min-h-[44px] max-w-[330px] px-4 py-2 text-xs font-semibold leading-snug text-center text-white bg-[#FF8A16] hover:bg-[#E67A00] rounded-lg transition-colors duration-150 cursor-pointer"
+            aria-label={REVIEW_ASK}
+            title={REVIEW_ASK}
+            className="hidden sm:inline-flex md:hidden lg:inline-flex items-center gap-2 min-h-[44px] transition-transform duration-150 hover:scale-[1.03] cursor-pointer"
           >
-            Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva
-            apenas alguns segundos
+            <img
+              src={GOOGLE_REVIEW_BADGE_DATA_URI}
+              alt=""
+              className="h-12 lg:h-14 w-auto"
+            />
+            <span className="hidden xl:block max-w-[140px] text-xs font-semibold leading-snug text-left text-[#0B2545]">
+              Gostou? Me avalie no Google
+            </span>
           </a>
 
           <button
@@ -91,11 +109,19 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[44px] px-5 py-2.5 text-sm font-semibold leading-snug text-center text-white bg-[#FF8A16] hover:bg-[#E67A00] rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center"
+              aria-label={REVIEW_ASK}
+              title={REVIEW_ASK}
+              className="block w-fit mx-auto transition-transform duration-150 hover:scale-[1.03] cursor-pointer"
             >
-              Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva
-              apenas alguns segundos
+              <img
+                src={GOOGLE_REVIEW_BADGE_DATA_URI}
+                alt=""
+                className="h-16 w-auto"
+              />
             </a>
+            <p className="mt-2 text-center text-sm font-semibold text-[#0B2545]">
+              Gostou? Me avalie no Google
+            </p>
           </div>
         </div>
       )}
