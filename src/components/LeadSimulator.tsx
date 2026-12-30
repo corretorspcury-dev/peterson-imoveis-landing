@@ -121,7 +121,7 @@ function YesNo({
             aria-pressed={value === option}
             className={`min-h-[44px] px-3 py-1.5 text-sm font-semibold rounded-md transition-colors cursor-pointer ${
               value === option
-                ? 'bg-white text-[#001FBB] shadow-sm border border-slate-200'
+                ? 'bg-[#FF8A16] text-white shadow-sm border border-[#FF8A16]'
                 : 'text-slate-600 hover:text-[#001FBB]'
             }`}
           >

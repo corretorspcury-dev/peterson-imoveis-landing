@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BROKER_CONTACT } from '../data/properties';
 
-interface NavbarProps {
-  onNavigateToSimulator: () => void;
-}
+const GOOGLE_REVIEW_URL =
+  'https://search.google.com/local/writereview?placeid=ChIJ0aYvLzNZzpQRlNXGaK-QFao';
 
 const NAV_LINKS = [
   { label: 'Como Funciona', href: '#jornada' },
@@ -13,7 +12,7 @@ const NAV_LINKS = [
   { label: 'Dúvidas', href: '#depoimentos' },
 ];
 
-export function Navbar({ onNavigateToSimulator }: NavbarProps) {
+export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -43,22 +42,28 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
+        {/* Zone 3: 1 primary action — botão de avaliação no Google.
+            Texto longo: quebra em 2 linhas (text-xs, max-w 330px).
+            Visível em sm (nav oculta) e lg+; escondido em md, onde
+            wordmark + 4 links + botão não cabem — nessa faixa o botão
+            fica no menu mobile. */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onNavigateToSimulator}
-            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex md:hidden lg:inline-flex items-center justify-center min-h-[44px] max-w-[330px] px-4 py-2 text-xs font-semibold leading-snug text-center text-white bg-[#FF8A16] hover:bg-[#E67A00] rounded-lg transition-colors duration-150 cursor-pointer"
           >
-            Simular Online
-          </button>
+            Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva
+            apenas alguns segundos
+          </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#0B2545] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#0B2545] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -67,7 +72,7 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
           <nav aria-label="Navegação mobile" className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => (
               <a
@@ -81,16 +86,16 @@ export function Navbar({ onNavigateToSimulator }: NavbarProps) {
             ))}
           </nav>
           <div className="pt-2 border-t border-slate-100">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigateToSimulator();
-              }}
-              className="w-full min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-lg transition-colors cursor-pointer"
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full min-h-[44px] px-5 py-2.5 text-sm font-semibold leading-snug text-center text-white bg-[#FF8A16] hover:bg-[#E67A00] rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center"
             >
-              Simular Online Gratuitamente
-            </button>
+              Gostou? Me avalie no Google. Sua ajuda é muito valiosa e leva
+              apenas alguns segundos
+            </a>
           </div>
         </div>
       )}
