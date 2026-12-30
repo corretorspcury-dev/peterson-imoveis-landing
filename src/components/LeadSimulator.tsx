@@ -17,6 +17,7 @@ import {
   type RecommendedDevelopment,
   type Simulation2027Result,
 } from '../data/mcmv2027';
+import { MCMV_LOGO_DATA_URI } from '../data/mcmvLogo';
 import {
   formatAttributionNote,
   getStoredAttribution,
@@ -364,7 +365,16 @@ export function LeadSimulator({ contextNote }: LeadSimulatorProps) {
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <p className="text-sm font-bold text-[#FF8A16] tracking-wide mb-2">
+          <div className="mb-5 flex justify-center">
+            <div className="rounded-xl bg-white px-5 py-3 shadow-sm">
+              <img
+                src={MCMV_LOGO_DATA_URI}
+                alt="Minha Casa Minha Vida"
+                className="h-14 w-auto sm:h-16"
+              />
+            </div>
+          </div>
+          <p className="mb-3 text-4xl font-bold leading-tight text-[#FF8A16] tracking-wide sm:text-5xl">
             SIMULADOR ONLINE · NOVAS TAXAS 2027
           </p>
           <h1
